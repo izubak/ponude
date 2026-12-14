@@ -1,0 +1,159 @@
+:root {
+  --tinta: #1d2420;
+  --siva: #6b716c;
+  --crta: #e2ddd3;
+  --pozadina: #f4efe6;
+  --plocha: #fffdf8;
+  --zelena: #1f3a2e;
+  --zelena-svj: #2f5b47;
+  --akcent: #c8752a;
+  --crvena: #b3261e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--pozadina); color: var(--tinta); font: 15px/1.45 var(--sans); }
+button, .gumb, input, textarea, select { font: inherit; color: inherit; }
+button, .gumb {
+  display: inline-flex; align-items: center; gap: .35em; cursor: pointer;
+  border: 1px solid var(--crta); background: var(--plocha); border-radius: 8px;
+  padding: .45em .85em; text-decoration: none; white-space: nowrap;
+}
+button:hover, .gumb:hover { border-color: var(--siva); }
+button:disabled { opacity: .35; cursor: default; }
+button.glavni { background: var(--zelena); border-color: var(--zelena); color: #f4efe6; }
+button.glavni:hover { background: var(--zelena-svj); }
+button.radi { background: var(--akcent); border-color: var(--akcent); }
+button.opasno:hover { color: var(--crvena); border-color: var(--crvena); }
+input, textarea {
+  width: 100%; border: 1px solid var(--crta); background: #fff; border-radius: 7px; padding: .5em .6em;
+}
+input:focus, textarea:focus { outline: 2px solid color-mix(in srgb, var(--zelena) 35%, transparent); border-color: var(--zelena); }
+input.neispravno { border-color: var(--crvena); background: #fff6f5; }
+textarea { resize: vertical; }
+label { display: block; font-size: 12.5px; color: var(--siva); margin-bottom: .6em; }
+label > input, label > textarea { margin-top: .25em; color: var(--tinta); font-size: 15px; }
+label.kvacica { display: flex; gap: .5em; align-items: center; color: var(--tinta); font-size: 14px; }
+label.kvacica input { width: auto; margin: 0; }
+fieldset { border: 0; border-top: 1px solid var(--crta); padding: 1em 0 .4em; margin: 0; }
+legend { font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--zelena); padding-right: .6em; }
+code { font-family: var(--mono); font-size: .92em; }
+a { color: var(--zelena-svj); }
+.sitno { font-size: 12.5px; color: var(--siva); }
+.mono { font-family: var(--mono); }
+.br { text-align: right; }
+.prazno { color: #b0aca3; }
+.mreza2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8em; }
+.mreza3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 .8em; }
+.red { display: flex; align-items: center; gap: .8em; flex-wrap: wrap; }
+
+.traka {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  padding: .7em 1.4em; background: color-mix(in srgb, var(--pozadina) 88%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--crta);
+}
+.znak { display: flex; align-items: center; gap: .55em; font: 600 19px var(--serif); color: var(--tinta); text-decoration: none; }
+.znak span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--zelena); color: var(--pozadina); font-size: 17px; }
+.traka nav { display: flex; gap: .4em; }
+.traka nav button:not(.glavni) { border-color: transparent; background: none; }
+.traka nav button.aktivno { background: var(--plocha); border-color: var(--crta); }
+.tocka { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--akcent); }
+
+.sredina { max-width: 980px; margin: 2em auto; padding: 0 1.4em; }
+.sredina.uski { max-width: 680px; }
+h2 { font: 600 28px var(--serif); margin: 0 0 .4em; }
+.naslov-reda { display: flex; justify-content: space-between; align-items: center; gap: 1em; }
+.alati { display: flex; gap: .4em; }
+.upozorenje { background: #fbeedd; border: 1px solid #ecd0a8; border-radius: 10px; padding: .8em 1em; margin-bottom: 1.4em; }
+table.popis { width: 100%; border-collapse: collapse; background: var(--plocha); border: 1px solid var(--crta); border-radius: 12px; overflow: hidden; }
+.popis th { text-align: left; font-size: 12px; color: var(--siva); font-weight: 500; padding: .7em 1em; border-bottom: 1px solid var(--crta); }
+.popis td { padding: .75em 1em; border-bottom: 1px solid var(--crta); }
+.popis tr:last-child td { border-bottom: 0; }
+.popis tbody tr { cursor: pointer; }
+.popis tbody tr:hover { background: #faf5ea; }
+.popis .akcije { text-align: right; white-space: nowrap; }
+.popis .akcije button { padding: .25em .6em; font-size: 13px; opacity: 0; }
+.popis tr:hover .akcije button { opacity: 1; }
+.prazan-popis { text-align: center; padding: 4em 1em; background: var(--plocha); border: 1px dashed var(--crta); border-radius: 12px; }
+
+.uredivac { display: grid; grid-template-columns: minmax(360px, 460px) 1fr; gap: 1.6em; padding: 1.4em; align-items: start; }
+.obrazac { background: var(--plocha); border: 1px solid var(--crta); border-radius: 14px; padding: 1.1em 1.2em; }
+.ai-kutija { background: var(--zelena); color: #f4efe6; border-radius: 10px; padding: .9em; margin-bottom: 1em; }
+.ai-kutija label { color: #d9e3dc; font-size: 13px; }
+.ai-kutija textarea { margin: .4em 0 .6em; border-color: transparent; }
+.ai-kutija .glavni { background: #f4efe6; color: var(--zelena); border-color: #f4efe6; }
+.ai-kutija .glavni.radi { background: var(--akcent); color: #fff; border-color: var(--akcent); }
+.ai-kutija .sitno, .ai-kutija a { color: #c3d1c8; }
+.stavka { border: 1px solid var(--crta); border-radius: 9px; padding: .55em; margin-bottom: .55em; background: #fff; }
+.stavka textarea { border: 0; padding: .2em .25em; font-weight: 500; field-sizing: content; min-height: 1.6em; }
+.stavka-brojevi { display: grid; grid-template-columns: .8fr .8fr 1.2fr .9fr auto auto; gap: .4em; align-items: end; }
+.stavka-brojevi label { margin: 0; font-size: 11px; }
+.stavka-brojevi input { padding: .3em .4em; font-size: 14px; }
+.stavka output { font-family: var(--mono); font-size: 13px; padding-bottom: .4em; white-space: nowrap; }
+.stavka-alati { display: flex; gap: .2em; }
+.stavka-alati button { padding: .3em .5em; font-size: 12px; }
+.pregled { position: sticky; top: 80px; }
+.pregled-alati { display: flex; gap: .5em; margin-bottom: .9em; flex-wrap: wrap; }
+#papir-okvir { overflow: auto; max-height: calc(100vh - 150px); border-radius: 4px; }
+
+/* ---------- papir (A4) ---------- */
+.papir {
+  width: 210mm; min-height: 297mm; margin: 0 auto; padding: 16mm 17mm 14mm; background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 30px rgba(40,30,10,.08);
+  font: 10pt/1.5 var(--sans); color: #1b1b1b; display: flex; flex-direction: column;
+}
+.papir .zaglavlje { display: flex; justify-content: space-between; gap: 2em; padding-bottom: 7mm; border-bottom: 2px solid var(--zelena); }
+.papir .ime { font: 600 17pt/1.2 var(--serif); color: var(--zelena); margin-bottom: 2mm; }
+.papir .logo { max-height: 18mm; max-width: 60mm; margin-bottom: 2mm; display: block; }
+.papir .sitno { font-size: 8.5pt; color: #5d625e; }
+.papir .dokument { text-align: right; }
+.papir .vrsta { font: 600 22pt/1 var(--serif); letter-spacing: .02em; color: var(--zelena); }
+.papir .broj { font: 11pt var(--mono); margin: 1.5mm 0 2mm; }
+.papir .klijent { margin: 7mm 0 6mm; }
+.papir .oznaka { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .12em; color: #8a8f8b; margin-bottom: 1mm; }
+.papir h1 { font: 600 15pt/1.25 var(--serif); margin: 0 0 3mm; }
+.papir .uvod { margin: 0 0 5mm; }
+.papir table.stavke { width: 100%; border-collapse: collapse; }
+.papir .stavke th { font-size: 7.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #6b716c; text-align: left; border-bottom: 1px solid #cfcac0; padding: 1.5mm 2mm; }
+.papir .stavke th.br { text-align: right; }
+.papir .stavke td { padding: 2.2mm 2mm; border-bottom: 1px solid #eeeae2; vertical-align: top; }
+.papir .stavke td.br { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.papir .rb { width: 8mm; color: #8a8f8b; }
+.papir table.zbroj { margin: 4mm 0 0 auto; border-collapse: collapse; min-width: 70mm; font-variant-numeric: tabular-nums; }
+.papir .zbroj td { padding: 1mm 2mm; }
+.papir .zbroj td:last-child { text-align: right; }
+.papir .zbroj .ukupno td { font: 600 13pt var(--serif); border-top: 2px solid var(--zelena); padding-top: 2mm; color: var(--zelena); }
+.papir .slovima { text-align: right; font-size: 8.5pt; color: #5d625e; font-style: italic; margin: 1mm 2mm 0; }
+.papir .napomene { margin-top: 6mm; }
+.papir h3 { font: 600 7.5pt var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--zelena); margin: 0 0 1.5mm; }
+.papir .napomene p { margin: 0; }
+.papir .uplata { margin-top: auto; padding-top: 6mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; border-top: 1px dashed #cfcac0; break-inside: avoid; }
+.papir .uplata dl { display: grid; grid-template-columns: auto 1fr; gap: .6mm 4mm; margin: 0; font-size: 9pt; }
+.papir .uplata dt { color: #6b716c; }
+.papir .uplata dd { margin: 0; }
+.papir .barkod { margin: 0; text-align: center; }
+.papir .barkod svg { width: 62mm; height: auto; display: block; }
+.papir .barkod figcaption { font-size: 7pt; color: #8a8f8b; margin-top: 1mm; }
+.papir .potpis { margin-top: 6mm; font-size: 9pt; }
+.papir .greska { color: var(--crvena); font-size: 9pt; }
+
+.obavijest { position: fixed; bottom: 1.4em; left: 50%; transform: translateX(-50%); z-index: 50; background: var(--tinta); color: #fff; padding: .7em 1.1em; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.2); max-width: min(560px, 90vw); }
+.obavijest.greska { background: var(--crvena); }
+
+@media (max-width: 1100px) {
+  .uredivac { grid-template-columns: 1fr; }
+  .pregled { position: static; }
+  #papir-okvir { max-height: none; }
+  .papir { transform-origin: top left; }
+}
+
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff; }
+  .traka, .obrazac, .pregled-alati, .obavijest { display: none !important; }
+  .uredivac { display: block; padding: 0; }
+  .pregled { position: static; }
+  #papir-okvir { max-height: none; overflow: visible; }
+  .papir { box-shadow: none; margin: 0; min-height: 297mm; }
+}
