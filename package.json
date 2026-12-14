@@ -1,0 +1,22 @@
+{
+  "name": "ponude",
+  "version": "0.1.0",
+  "description": "Ponude s AI-jem i uplatnicom (HUB-3 barkod). Radi u pregledniku, bez servera.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "bwip-js": "^4.11.4"
+  },
+  "private": true
+}
